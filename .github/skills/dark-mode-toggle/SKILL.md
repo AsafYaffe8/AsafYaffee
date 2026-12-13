@@ -26,6 +26,8 @@ Use this skill to turn the repository's dark-mode design into a consistent, acce
 4. Apply the smallest change that fits the existing architecture. Prevent a flash of the wrong theme on initial render when the chosen persistence mechanism allows it.
 5. Add focused tests for toggling, persistence/reload behavior, accessibility state and keyboard use, and any resolved first-load behavior. Use existing test tools and patterns.
 6. Run the narrowest relevant tests and checks, then report what changed, what was verified, and any remaining design decisions.
+7. If Python code is added or modified, maintain accurate type hints on changed code and run `mypy` with the repository's configuration. Fix new diagnostics; if mypy is not configured or available, report that instead of silently skipping the check or adding tooling without approval.
+8. Assess performance impact in the changed theme path. Check for unnecessary React renders, repeated expensive work, and blocking persistence. Use the existing profiler or browser performance tools to identify and measure bottlenecks before optimizing, and report findings without making unsupported performance claims.
 
 ## Guardrails
 
@@ -33,4 +35,5 @@ Use this skill to turn the repository's dark-mode design into a consistent, acce
 - Do not make the icon the only indicator of the current theme.
 - Do not require Redux, authentication, or a particular storage backend unless the existing application architecture calls for it.
 - If Python code is added or modified, require PEP 8 compliance. Follow the repository's configured formatter and lint rules, run its existing Python linter on touched code, and fix violations rather than suppressing them. Do not introduce Python solely to implement this React-oriented feature.
+- Do not optimize speculatively: base performance changes on measured bottlenecks and verify that the improvement does not break behavior.
 - Keep the implementation aligned with the specified browser support and avoid unrelated UI changes.
